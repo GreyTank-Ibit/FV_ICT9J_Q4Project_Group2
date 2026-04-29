@@ -19,13 +19,11 @@ body {
     min-height: 100vh;
 }
 
-/* TOP STRIPE */
 .top-stripe {
     height: 40px;
     background-color: #7a1f2b;
 }
 
-/* PILLARS */
 .pillar {
     position: fixed;
     top: 10px;
@@ -36,7 +34,6 @@ body {
 .left { left: -300px; }
 .right { right: -300px; }
 
-/* CARD */
 .card-box {
     display: inline-block;
     margin-top: 80px;
@@ -49,20 +46,17 @@ body {
     z-index: 5;
 }
 
-/* TITLE */
 .title {
     font-size: 24px;
     margin-bottom: 20px;
 }
 
-/* INPUTS */
 .form-control {
     background-color: #1e1e1e;
     color: white;
     border: 1px solid #444;
 }
 
-/* BUTTON */
 .btn-login {
     width: 100%;
     margin-top: 20px;
@@ -71,7 +65,6 @@ body {
     color: black;
 }
 
-/* FOOTER */
 footer {
     background:#1f3a5f;
     color:#fff;
@@ -90,28 +83,69 @@ footer {
 
     <div class="top-stripe"></div>
 
-    <!-- PILLARS -->
     <img src="https://www.freepnglogos.com/uploads/pillar-png/greek-pillar-png-25.png" class="pillar left">
     <img src="https://www.freepnglogos.com/uploads/pillar-png/greek-pillar-png-25.png" class="pillar right">
 
-    <!-- LOGIN CARD -->
     <div class="card-box">
 
         <div class="title">Student Login</div>
 
-        <input type="text" class="form-control mb-3" placeholder="Student ID #">
+        <input id="username" type="text" class="form-control mb-3" placeholder="Student ID #">
 
-        <input type="password" class="form-control mb-3" placeholder="Student PIN #">
+        <input id="password" type="password" class="form-control mb-3" placeholder="Student PIN #">
 
-        <button class="btn btn-login">Log In</button>
+        <button class="btn btn-login" onclick="login()">Log In</button>
+
+        <div id="message" style="margin-top:10px; font-size:14px;"></div>
 
     </div>
 
 </div>
 
 <footer style="margin-top: auto; background-color: #7a1f2b;">
-  <p>&copy; 2026 Your School Name. All rights reserved.</p>
+  <p>&copy; 2026 Colton University. All rights reserved.</p>
 </footer>
+
+<script>
+let attempt_counter = 0;
+
+function login() {
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let message = document.getElementById("message");
+    let loginBtn = document.querySelector(".btn-login");
+
+    if (attempt_counter >= 3) {
+        loginBtn.disabled = true;
+        message.innerHTML = "Login locked. Too many attempts.";
+        return false;
+    }
+
+    if (username !== "" && username === password) {
+
+        alert("Login successful!");
+        attempt_counter = 0;
+        message.innerHTML = "";
+
+        window.location.href = "notebooks.html";
+
+    } else {
+
+        attempt_counter++;
+
+        message.innerHTML =
+            "Incorrect username/password. Attempt " + attempt_counter + " of 3";
+
+        if (attempt_counter >= 3) {
+            alert("Too many attempts. Login locked.");
+            loginBtn.disabled = true;
+        }
+    }
+
+    return false;
+}
+</script>
 
 </body>
 </html>
